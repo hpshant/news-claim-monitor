@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: news-claim-monitor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-deploy.txt && python deploy_smoke.py
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 90 app:app
+    healthCheckPath: /api/status
