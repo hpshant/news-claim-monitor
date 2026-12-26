@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News Claim Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header><div class="wrap"><span class="eyebrow">NLP MONITOR</span>
+    <h1>News Claim Monitor</h1>
+    <p>US–Iran news and social posts · English-language prototype</p></div></header>
+  <main class="wrap">
+    <aside class="notice">Model labels reflect patterns in the training data. A factual verdict requires independent evidence and human review.</aside>
+    <p id="status" role="status"></p>
+    <section>
+      <div class="section-head"><h2>News feed</h2><button id="refresh">Fetch latest news</button></div>
+      <label class="inline"><input type="checkbox" id="auto"> Refresh every five minutes while this page is open</label>
+      <p id="feed-message" class="message" role="status"></p>
+      <div class="scroll"><table><thead><tr><th>Headline</th><th>Source</th><th>Seen</th><th>Model prediction</th><th>Review</th></tr></thead>
+      <tbody id="news"></tbody></table></div>
+    </section>
+    <section>
+      <h2>Assess a claim</h2>
+      <form id="assess-form">
+        <label for="claim">Headline or post text</label>
+        <textarea id="claim" maxlength="10000" required rows="3"></textarea>
+        <div class="actions"><button>Predict label</button><button type="button" id="factcheck">Search fact checks</button></div>
+      </form>
+      <p id="prediction" role="status"></p><div id="evidence"></div>
+    </section>
+    <section>
+      <h2>Review evidence</h2>
+      <form id="review-form">
+        <label for="review-title">Claim being reviewed</label>
+        <textarea id="review-title" required rows="2" maxlength="10000"></textarea>
+        <label for="verdict">Reviewed verdict</label>
+        <select id="verdict"><option>Unverified</option><option>Supported</option><option>Refuted</option></select>
+        <label for="evidence-url">Evidence URL</label><input id="evidence-url" type="url" placeholder="https://">
+        <label for="notes">Review notes</label><textarea id="notes" rows="2"></textarea>
+        <button>Save human review</button>
+      </form>
+      <p id="review-message" role="status"></p><div id="reviews"></div>
+    </section>
+    <section>
+      <h2>Recent X posts</h2>
+      <p>Optional API access is required. Searches may incur charges.</p>
+      <form id="posts-form"><label for="xquery">Search query</label>
+        <input id="xquery" value='(Iran OR Iranian) (US OR "United States") lang:en -is:retweet'>
+        <button id="search-x">Search X</button></form>
+      <p id="x-message" role="status"></p><div id="posts"></div>
+    </section>
+  </main>
+</body>
+</html>
